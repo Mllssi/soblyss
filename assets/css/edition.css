@@ -99,15 +99,8 @@ svg{width:1em;height:1em}
 #services{min-height:100vh;padding:max(84px,7.4vw) var(--pad) 6vw}
 
 [data-services]{position:relative;margin-top:3.9vw;width:100%}
-.service{width:58%;scroll-margin-top:28vh}
-.service h3{font:inherit}
-.choice{display:grid;width:100%;grid-template-columns:8% 1fr auto 6%;align-items:center;text-align:left;min-height:5.15vw;border-top:1px solid #1717145e;font-size:1.75vw;letter-spacing:-.055em;transition:padding .4s var(--ease),background .4s}
 
 .no,.paper-top{font-size:1vw;letter-spacing:-.02em}
-.ticket{text-align:right;font-size:1.42vw}
-.ticket small{display:block;font-size:.91vw;letter-spacing:-.035em}
-.mark{justify-self:end}
-.mark:after{content:'';display:block;transition:transform .46s var(--ease)}
 
 .paper{color:var(--sand);background:var(--olive);height:100%;display:flex;flex-direction:column;padding:2.5vw;box-shadow:.2vw 1vw 2.5vw #37241629}
 .paper[data-tone=ink]{background:var(--ink)}
@@ -124,7 +117,6 @@ svg{width:1em;height:1em}
 .paper-end .btn{background:var(--pink);color:var(--ink)}
 .paper-end .btn:hover{background:#ffb7d7}
 
-.mark:after{background:currentColor}
 
 
 
@@ -246,22 +238,7 @@ header .logo{font-size:2.49vw}
 #services h2{font-size:6.3vw}
 #services .dot{margin-left:.065em}
 [data-services]{margin-top:3.6vw}
-.service{position:relative;width:55.25%;z-index:2}
-.service:last-child{border-bottom:none}
-.choice{font:400 1.78vw/1.18 Onest,sans-serif;letter-spacing:-.048em;padding:0 .9vw;border-color:#47432950;min-height:5.12vw}
-.choice:hover,.choice[aria-expanded=true],.choice[aria-expanded=true]:hover{background:none;padding-inline:1.45vw 1.22vw}
-.choice[aria-expanded=true],.service:has([aria-expanded=true])+.service .choice{border-color:transparent}
-.choice[aria-expanded=true]{color:var(--ink);font-weight:600}
-.choice .mark{border:1px solid currentColor;border-radius:50%;width:.84em;height:.84em;display:grid;place-items:center;transform:scale(.38);transition:transform .4s var(--ease)}
-.choice .mark:after{clip-path:none;width:.47em;height:.47em;border-radius:50%;background:currentColor;transform:scale(0)}
-[aria-expanded=true] .mark{transform:scale(1)}
-[aria-expanded=true] .mark:after{transform:scale(1)}
-.selection{position:absolute;left:0;top:0;width:55.25%;background:linear-gradient(110deg,#fb8ea9,#fb83b7);border-radius:100px;pointer-events:none}
 .no{font-size:1vw}
-.ticket{letter-spacing:-.033em;font-size:1.32vw}
-.deck{position:absolute;right:3.35vw;width:33%;top:-5.9vw;height:calc(100% + 6.4vw);isolation:isolate;perspective:1450px}
-.deck .paper{position:absolute;inset:0;padding:2.15vw;transform-origin:35% 92%;border-radius:1.35vw;border:1px solid #e8d7c6;box-shadow:0 .5vw 1.9vw #27170924;backface-visibility:hidden;pointer-events:none}
-.deck .paper.active{pointer-events:auto}
 .paper[data-tone=pink]{background:#fa83ad;color:#2f2122}
 .paper[data-tone=pink] .btn{background:var(--ink);color:var(--sand)}
 .paper[data-tone=pink] .btn:hover{background:#fff;color:#171714}
@@ -337,11 +314,7 @@ footer{position:relative;padding:0 var(--pad) 2vw;display:flex;flex-direction:co
 [tabindex="-1"]:focus{outline:none}
 .questions>div>div{overflow:hidden}
 
-.deck{right:5.65vw}
-.service h3{text-transform:none}
 .paper{overflow:hidden}
-.paper:not(.active)>*{opacity:0}
-.paper.active>*{opacity:1;transition:opacity .3s .1s}
 .social{position:relative}
 .silk svg{will-change:transform}
 
@@ -353,7 +326,6 @@ body{overflow-x:clip}
 #services:before,#process:after{content:"";position:absolute;bottom:-1px;left:0;height:3.6vw;width:100%;background:#de96a4;clip-path:ellipse(62% 100% at 39% 100%);pointer-events:none}
 #process:after{clip-path:ellipse(70% 98% at 68% 100%);background:var(--sand)}
 #services{padding-bottom:8vw}
-.paper>*{transition:opacity .14s}
 .paper[data-tone=olive]{--surface:var(--olive)}
 .paper[data-tone=pink]{--surface:#fa83ad}
 .paper[data-tone=sand]{--surface:#fff6eb}
@@ -374,7 +346,7 @@ body{overflow-x:clip}
 .stage:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(transparent 40%,#1b1916);opacity:var(--join,0)}
 .piece.mira-wedding{background:linear-gradient(#1b1916,transparent 21%),radial-gradient(ellipse at 78% 45%,#796342,#382d1d 42%,#1b1916 80%)}
 .two>span:last-child{word-spacing:.074em}
-#contact .closing h2{letter-spacing:-.06em;word-spacing:.035em}
+#contact .closing h2{letter-spacing:-.017em;word-spacing:.05em}
 
 .iris .pocket img,.iris .desktop img{transition:none}
 
@@ -425,14 +397,11 @@ header.finale:not(:focus-within):not(.recalled){translate:0 -190%}
 .paper li{display:flex}
 .paper li:before{flex:none}
 .caption .about-work{margin-top:.75em}
-[data-services]{min-height:35.9vw}
 .pr-steps{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);list-style:none}
 .questions h3{font:inherit;letter-spacing:inherit;text-transform:none}
 /* Без JavaScript увесь зміст лишається на сторінці */
-html:not(.js) :is(.deck,.deck .paper){position:relative;inset:auto;width:auto;height:auto}
-html:not(.js) .deck .paper>*{opacity:1}
 html:not(.js) .pr-steps{position:static;width:auto;height:auto;clip-path:none}
-html:not(.js) :is(.pr-num,.pr-ttl,.pr-desc,.pr-bar,.selection){display:none}
+html:not(.js) :is(.pr-num,.pr-ttl,.pr-desc,.pr-bar){display:none}
 html:not(.js) .pr-track{height:auto}
 html:not(.js) .pr-stage{position:static;height:auto;overflow:visible}
 html:not(.js) .pr-obj{display:none}
@@ -442,3 +411,25 @@ html:not(.js) .pr-steps h3{font-size:3.4vw;line-height:1}
 html:not(.js) :is(.slides img:first-child,.pocket img:first-child,.campaign:first-child){visibility:visible;opacity:1}
 /* Меню живе лише в mobile.css */
 .menu,.menu-open-btn{display:none}
+/* Єдина система: заголовки Sofia Sans Extra Condensed, решта тексту Onest */
+.take>span:last-child{font:inherit;letter-spacing:inherit;transform:none;margin-left:0}
+#works .piece h3,.closing h2,.paper-title{font-family:var(--display);font-weight:900;font-style:normal;letter-spacing:-.017em;text-transform:uppercase}
+#works .piece h3{font-size:6.6vw;line-height:.9}
+.closing h2{font-size:10.4vw;line-height:.9}
+.pr-num b{font-family:var(--display);font-weight:900;letter-spacing:-.02em}
+.paper-title{font-size:3.1vw;line-height:.95}
+.questions button{font-family:Onest,sans-serif;font-weight:600;letter-spacing:-.035em}
+/* Послуги: вертикальний стос карток, наступна наїжджає на попередню */
+.deck{display:grid;gap:1.4vw}
+.deck .paper{position:sticky;top:var(--stick,10vh);height:auto;min-height:26vw;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:6vw;padding:2.6vw 2.9vw;border-radius:1.8vw;box-shadow:0 -.4vw 1.6vw #2717091a}
+.deck .paper>*{grid-column:1}
+.deck .paper ul{grid-column:2;grid-row:1/4;margin:0 0 2vw}
+.deck .paper p{max-width:31vw;margin:0;font-size:1.3vw}
+.deck .paper-title{margin:1.9vw 0 1.1vw;font-size:4.6vw;line-height:.92}
+.deck .paper-end{grid-column:2;grid-row:4;gap:2.4vw;padding-top:1.4vw;border-top:1px solid #8887}
+.deck .paper-end .btn{margin-left:auto}
+.paper-end span{font-size:1.05vw}
+.paper-end div>span{opacity:.8}
+.paper-end b{font-size:1.4vw;font-weight:600}
+.deck .paper-top b{font-size:1.2vw;letter-spacing:0;opacity:.75}
+.paper-top small{display:none}

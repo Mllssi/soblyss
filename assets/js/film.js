@@ -91,39 +91,48 @@
  const spots=[[.232,.696,-7,.345],[.556,.63,5,.254],[.825,.72,-5,.226]];
  // На телефоні картки стоять драбинкою під заголовком.
  const ladder=[[.40,.568,-5,.68],[.61,.722,4,.64],[.41,.873,-4,.62]];
+ // Телефон: перший і другий стани тримаються довше, а шлях до кейсів коротший.
+ const path=[[0,0],[.55,.28],[1.1,.75],[1.5,1.34],[2,2.34]];
+ function pace(r){
+  for(let i=1;i<path.length;i++)if(r<=path[i][0]){
+   const [a,b]=path[i-1],[c,d]=path[i];return b+(d-b)*(r-a)/(c-a);
+  }
+  return r+.34;
+ }
  let ratio=0;
  function render(){
-  const w=innerWidth,h=stage.offsetHeight,tall=compact.matches&&h>w,p=scrollY/h,end=(top.offsetHeight-h)/h;
+  const w=innerWidth,h=stage.offsetHeight,tall=compact.matches&&h>w,p=tall?pace(scrollY/h):scrollY/h,end=tall?2.34:(top.offsetHeight-h)/h;
+  edit.timeScale(tall?.72:1);
   if(p>end+1.25&&ratio>end+1.25)return;
   ratio=p;cut(p);
-  const closing=step(p,.75,1.34),reveal=step(p,1.157,1.47),opening=step(p,1.60,2.22),fly=step(p,1.66,2.30),land=step(p,end,end+.95);
+  const closing=step(p,.75,1.34),reveal=tall?step(p,1.24,1.38):step(p,1.157,1.47),opening=step(p,1.60,2.22),fly=step(p,1.66,2.30),land=step(p,end,end+.95);
   $('.stage').style.setProperty('--join',step(p,end-.07,end+.44));
   const introUp=reduce?+(p>=1.6):step(p,1.47,1.94);
   const gone=p>1.34;
   header.classList.toggle('on-film',p<.96);
   if(exposed===gone){exposed=!gone;playback()}
   shot.style.visibility=gone?'hidden':'visible';shot.inert=p>1.02;
-  shot.style.clipPath=reduce||!closing?'none':lid(w,h,w*mix(.5,.625,closing),h*mix(.5,.376,closing),w*mix(1.1,.045,closing**2),h*.79*(1-closing));
+  shot.style.clipPath=reduce||!closing?'none':lid(w,h,w*mix(.5,tall?.5:.625,closing),h*mix(.5,tall?.44:.376,closing),w*mix(1.1,.045,closing**2),h*.79*(1-closing));
   if(!reduce){
    $('.lead').style.opacity=1-step(p,.75,1.08);
    $('.lead').style.marginLeft=(-step(p,.75,1.10)*6)+'vw';
-   $('.plate').style.transform='translate('+(-7*closing)+'vw,'+(closing*6)+'vh)';
+   $('.plate').style.transform='translate('+(tall?0:-7*closing)+'vw,'+(closing*6)+'vh)';
   }
   intro.style.opacity=reduce?+gone:reveal;
   intro.style.transform='translateY('+((1-reveal)*8-introUp*21)+'vh) scale('+(1-introUp*.23)+')';
   iris.style.opacity=p<1.60||p>end+1.1?0:1;
   const canClick=opening>.67&&land<.15;
   iris.inert=!canClick;exits.style.pointerEvents=canClick?'auto':'none';
-  const irisCx=w*mix(.625,.5,opening),irisCy=h*mix(.655,.68,opening);
+  const irisCx=w*mix(tall?.5:.625,.5,opening),irisCy=h*mix(.655,.68,opening);
   iris.style.clipPath=reduce||opening===1?'none':lid(w,h,irisCx,irisCy,w*(.016+.91*opening**1.72),h*(.218*opening+.425*opening**2));
   const target=(first.hidden?$('.mira-wedding .recording'):first).getBoundingClientRect();
-  const offset=Math.max(0,(p-end)*h);
+  const offset=Math.min(1.25,Math.max(0,p-end))*h;
   const dock=land>=.999;
   if(!reduce)first.style.opacity=dock?1:0;
   cards.forEach((el,i)=>{
     const [x,y,a,sw]=(tall?ladder:spots)[i],t=reduce?1:fly;
     let ew=(tall?Math.min(w,h*.47):w)*sw,eh=ew/(i===1?16/9:1.66);
-    let cx=mix(w*.625,w*x,t),cy=mix(h*.665,h*y,t);
+    let cx=mix(w*(tall?.5:.625),w*x,t),cy=mix(h*.665,h*y,t);
     if(i===0&&!reduce){
      ew=mix(ew,target.width,land);eh=mix(eh,target.height,land);
      cx=mix(cx,target.left+target.width/2,land);cy=mix(cy,target.top+target.height/2+offset,land);

@@ -63,7 +63,7 @@
         return;
       }
       if(running){
-        const hold=isMira?(state===0||state===7?740:560):id==='pilates'?2550:5300;
+        const hold=isMira?(state===0||state===7?520:360):id==='pilates'?1600:2800;
         timer=setTimeout(()=>go(state+1,false),hold);
       }
     }
@@ -74,7 +74,7 @@
         cursor.y=target;paintScroll();return;
       }
       const distance=Math.abs(target-cursor.y);
-      const duration=distance>4000 ? 2.08 : manual ? .86 : Math.min(1.98,1.38+distance/2900);
+      const duration=distance>4000 ? 1.5 : manual ? .86 : Math.min(1.3,.9+distance/4200);
       manualMove=manual;
       scrollTween=gsap.to(cursor,{y:target,duration,ease:'sine.inOut',onUpdate:paintScroll,
         onComplete:()=>{scrollTween=null;autoplay()}});

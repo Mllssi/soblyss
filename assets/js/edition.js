@@ -35,9 +35,13 @@
  function activeSection(){
    mast.classList.toggle('finale',$('#contact').getBoundingClientRect().top<innerHeight*.035);
    const section=layers.filter(s=>s.getBoundingClientRect().top<innerHeight*.34).pop();
-   const key=(section?.id==='top'&&scrollY>innerHeight*1.32)?'works':section?.id;
+   const key=(section?.id==='top'&&scrollY>innerHeight*(innerWidth<=1100&&innerHeight>innerWidth?1.6:1.32))?'works':section?.id;
    if(current===key)return;
    current=key;
+   // Панелі браузера на телефоні беруть колір поточної секції.
+   const tone=key==='contact'?'#21161f':key==='process'?'#d58a9b':key==='works'?'#1b1916':key==='top'?'#322f1c':'#f0e5db';
+   $('meta[name=theme-color]').content=tone;
+   document.body.style.backgroundColor=innerWidth<=1100?tone:'';
    $$('header nav a,.menu li a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
  }
  addEventListener('scroll',activeSection,{passive:true});activeSection();
@@ -102,7 +106,6 @@
   gsap.from('.portrait img',{yPercent:12,scrollTrigger:scrub('#about')});
   gsap.from('.pilates .media',{xPercent:22,rotate:5,scale:.46,transformOrigin:'center',scrollTrigger:scrub('.piece.pilates')});
   gsap.from('.creatives .media',{xPercent:14,rotate:-5,scale:.42,transformOrigin:'center',scrollTrigger:scrub('.piece.creatives')});
-  gsap.from('.deck',{rotation:8,yPercent:8,scrollTrigger:scrub('#services')});
   gsap.from('.closing h2',{scale:.83,scrollTrigger:scrub('#contact')});
   gsap.fromTo('.proc41',{backgroundColor:'#de96a4'},{backgroundColor:'#c17188',scrollTrigger:{trigger:'.proc41',start:'top top',end:'bottom bottom',scrub:.4}});
   gsap.fromTo('.closing',{clipPath:'ellipse(74% 69% at 50% 69%)'},{clipPath:'ellipse(115% 115% at 50% 65%)',scrollTrigger:scrub('#contact')});

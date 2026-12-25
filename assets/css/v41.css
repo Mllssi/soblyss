@@ -444,3 +444,12 @@ html.motion [data-rv=line]{transition:clip-path .9s var(--ease-io);transition-de
 .foot-bar .fb-links a{min-width:44px;justify-content:center}
 .foot-bar .fb-links{gap:4px 8px}
 .fb-links svg{width:24px;height:24px;fill:currentColor}
+/* Телефон: меню трьома лініями, як на головній */
+.menu,.menu-flash{display:none;transition:clip-path .7s var(--ease-io),display .7s allow-discrete}
+.menu.open{display:grid;transition:clip-path .7s var(--ease-io) .1s}
+body.menu-open .menu-flash{display:block}
+@starting-style{.menu.open{clip-path:inset(100% 0 0 0)}body.menu-open .menu-flash{clip-path:inset(100% 0 0 0)}}
+.pmenu{position:relative;width:48px;min-height:44px;padding:0!important;font-size:0;outline:0}
+.pmenu:before{content:'';position:absolute;left:12px;right:12px;top:14px;height:16px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
+/* Рукописні підписи теж в Onest: на сайті лише два шрифти */
+.hand{font-family:Onest,sans-serif;font-size:17px;line-height:1.35;color:inherit}
