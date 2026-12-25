@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mllssi.github.io/soblyss/sitemap.xml
