@@ -1,0 +1,183 @@
+/* Телефон і планшет. Підключено з media="(max-width:1100px)", тож десктоп цей файл не бачить. */
+body{font-size:16px;line-height:1.42;letter-spacing:-.02em;-webkit-text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.action,.case-link,.btn{min-height:52px;font-size:16px;padding:0 28px}
+.label{font-size:13px}
+
+/* Шапка й меню */
+header{inset:12px var(--pad) auto;grid-template-columns:1fr auto;padding:5px 5px 5px 18px;font-size:15px}
+header nav{display:none}
+header .logo{font-size:31px;padding:6px 0}
+header .actions{gap:4px}
+header .action{min-height:44px;padding:0 18px;font-size:15px}
+.menu-open-btn{display:block;min-height:44px;padding:0 16px;border-radius:100px;box-shadow:inset 0 0 0 1.5px #47432959}
+html.menu-lock{overflow:hidden}
+.menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;gap:28px;padding:12px var(--pad) max(28px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:var(--olive);color:var(--sand);visibility:hidden;clip-path:inset(100% 0 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+.menu.open{visibility:visible;clip-path:inset(0);transition:clip-path .55s var(--ease)}
+.menu-top{display:flex;justify-content:space-between;align-items:center;padding:5px 5px 5px 18px}
+.menu-top .logo{font-size:31px}
+.menu-close{min-height:44px;padding:0 18px;border-radius:100px;background:var(--sand);color:var(--ink);font-size:15px}
+.menu nav{margin-block:auto}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li{border-top:1px solid #f0e5db33}
+.menu li:last-child{border-bottom:1px solid #f0e5db33}
+.menu li a{display:flex;align-items:center;gap:.2em;min-height:48px;padding:.12em 0 .06em;font:900 clamp(29px,min(11.5vw,6.4svh),72px)/1 var(--display);letter-spacing:-.015em;text-transform:uppercase}
+.menu li a[aria-current]:after{content:'';width:.2em;height:.2em;border-radius:50%;background:var(--pink)}
+.menu-foot p{margin:0 0 14px;font-size:17px}
+.menu .action{background:var(--pink);color:var(--ink)}
+.motion-toggle:focus{top:84px}
+
+/* Hero: сцена має сталу висоту, а текст стоїть над панеллю браузера */
+#top{height:334lvh}
+.stage{height:100lvh}
+.craft{font-size:max(11px,1.3*var(--unit))}
+@media (orientation:portrait){
+ .plate{--ph:max(72lvh,104vw);height:var(--ph);left:calc(50vw - 1.218*var(--ph))}
+ .shade{background:linear-gradient(0deg,#322f1c 30%,#322f1ce0 38%,#322f1c66 50%,transparent 64%),linear-gradient(#322f1c73,transparent 16%)}
+ .shot .silk{top:27%;height:50%;-webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%)}
+ .lead{--f:min(15.9vw,8.7svh);left:var(--pad);top:auto;bottom:calc(100lvh - 100svh + max(26px,3.6svh));transform:none}
+ .lead h1{font-size:var(--f)}
+ .lead .period{width:.19em;height:.19em;margin-left:.07em;top:0;font-size:inherit;color:transparent;background:var(--pink);overflow:hidden}
+ .craft{bottom:calc(100% + 16px);font-size:clamp(12px,3.35vw,19px);letter-spacing:.1em}
+ .intertitle h2{font-size:min(21.5vw,10lvh);width:90vw}
+ .stage .exits a{border-radius:10px}
+}
+@media (orientation:portrait) and (max-width:600px){
+ .plate{aspect-ratio:760/720;left:calc(50vw - .565*var(--ph))}
+ .plate video{object-position:76.3% 0}
+}
+
+/* Роботи: спершу картинка, потім назва й опис */
+#works .piece{flex-direction:column-reverse;reading-flow:flex-visual;justify-content:center;align-items:stretch;gap:30px;min-height:100svh;padding:92px var(--pad) 60px}
+.media{flex:none;width:100%}
+.caption{width:100%;padding:0}
+.ribbon{font-size:13px}
+.caption p{max-width:34em;font-size:17px}
+.caption .about-work{margin-top:.35em;opacity:.86}
+.caption h3{margin:16px 0 14px;font-size:clamp(40px,11.4vw,84px)}
+#works .mira-wedding h3{font-size:clamp(60px,18vw,130px)}
+.pilates h3{font-size:clamp(38px,11vw,80px)}
+.creatives h3{font-size:clamp(32px,9.3vw,72px);line-height:1.02}
+.case-link{margin-top:24px}
+.transport{padding-top:12px}
+.count,.medium{font-size:14px}
+.controls{gap:4px}
+.controls button{width:46px;height:46px}
+.controls svg{width:18px;height:18px}
+.mira-wedding .window{aspect-ratio:1/1.02}
+.mira-wedding .desktop,.iris .desktop{width:86%;left:5%;top:6%}
+.mira-wedding .pocket,.iris .pocket{width:auto;height:64%;right:5%;bottom:5%}
+.desktop{border-width:3px;border-radius:7px}
+.pocket{border-width:3px;border-radius:15px}
+.iris .window .desktop,.iris .window .pocket{border-width:2px;border-radius:5px}
+.reel{gap:8px;margin:12px calc(-1*var(--pad)) 0;padding:3px var(--pad);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
+.reel::-webkit-scrollbar{display:none}
+.reel button{flex:0 0 84px;min-height:47px}
+.campaigns{gap:8px;margin-bottom:14px}
+.campaigns button{min-height:44px;padding:0 16px;font-size:15px}
+.creatives .window{aspect-ratio:1/1.08;border-radius:8px}
+.campaign:not(.set2) img{position:absolute;max-width:none;max-height:none;width:45%;height:auto}
+.campaign:not(.set2) img:first-child{left:5%;top:6%;transform:rotate(-6deg)}
+.campaign:not(.set2) img:nth-child(2){right:5%;top:11%;transform:rotate(4deg)}
+.campaign:not(.set2) img:last-child{left:27%;bottom:4%;width:46%;z-index:3;transform:rotate(-2deg)}
+.campaign.set1 img:last-child{left:16%;width:68%}
+.more{font-size:16px;min-height:44px;margin:22px auto 34px}
+
+/* Послуги: список, під ним колода, яку можна гортати пальцем */
+#services{min-height:0;padding:92px var(--pad) 84px}
+#services h2{font-size:clamp(50px,15.4vw,112px)}
+[data-services]{min-height:0;margin-top:22px}
+.service,.selection{width:100%}
+.choice{grid-template-columns:30px 1fr auto 24px;min-height:54px;padding:4px 8px;font-size:clamp(16.5px,4.5vw,24px);letter-spacing:-.035em}
+.choice:hover,.choice[aria-expanded=true],.choice[aria-expanded=true]:hover{padding-inline:14px 12px}
+.no{font-size:12.5px}
+.ticket{font-size:15.5px}
+.ticket small{font-size:12.5px;letter-spacing:-.02em}
+.deck{position:relative;inset:auto;display:grid;width:calc(100% - 40px);max-width:560px;height:auto;margin:34px 0 0 10px;touch-action:pan-y}
+.deck .paper{position:relative;inset:auto;grid-area:1/1;height:auto;padding:22px;border-radius:16px;box-shadow:0 6px 22px #27170924}
+.paper-top b{font-size:30px}
+.paper-top small{font-size:14px}
+.paper-top svg{width:46px;height:46px}
+.paper-title{font-size:clamp(21px,7vw,36px);line-height:1.04;margin:16px 0 10px}
+.paper p,.paper li{font-size:16px}
+.paper ul{margin:16px 0 20px}
+.paper li{padding:9px 0}
+.paper .btn{min-height:48px;padding:0 24px;font-size:16px}
+#services:before,#process:after{height:22px}
+
+/* Процес */
+#process .pr-track{height:calc(100lvh + 5*46lvh)}
+.pr-stage{height:100svh;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(14px,2.6svh,30px);padding:76px var(--pad) 22px}
+.pr-text{grid-template:auto auto auto auto/auto 1fr;gap:0 16px;align-items:end}
+.pr-text .label,.pr-desc,.pr-bar{grid-column:1/-1}
+.pr-text .label{margin-bottom:clamp(6px,1.6svh,18px)}
+.pr-num b{font-size:clamp(56px,min(19vw,11svh),120px)}
+.pr-num small{font-size:14px;padding-bottom:13px}
+.pr-ttl,.pr-ttl b{font-size:clamp(26px,min(9.6vw,6.4svh),68px)}
+.pr-ttl{height:1.12em;margin-bottom:9px}
+.pr-desc{margin-top:8px}
+.pr-desc{min-height:7.1em;font-size:16px}
+.pr-desc p{max-width:36em;font-size:16px;line-height:1.4}
+.pr-bar{gap:6px}
+.pr-bar button{min-height:44px;padding:0}
+.pr-obj{width:100%;max-width:min(100%,calc((100svh - 370px)*1.6));align-self:center}
+
+/* Про мене */
+#about{display:block;min-height:0;padding:92px var(--pad) 76px}
+#about h2{position:static;white-space:normal;text-align:left;font-size:clamp(70px,21.4vw,190px);line-height:.86}
+#about .portrait{position:relative;inset:auto;transform:none;width:min(66vw,430px);height:auto;margin:-2vw auto 0}
+.portrait img{width:100%;height:auto}
+.bio,.story-note{width:100%;max-width:36em;margin:34px 0 0;font-size:17px;line-height:1.42;letter-spacing:-.025em}
+.bio p{margin-top:12px;font-size:clamp(23px,6.2vw,34px);line-height:1.2;letter-spacing:-.04em}
+.story-note{margin-top:22px}
+.story-note .action{margin-top:26px;font-size:16px}
+
+/* FAQ */
+#faq{display:block;min-height:0;padding:80px var(--pad)}
+#faq h2{margin:16px 0 34px;font-size:clamp(56px,17.4vw,150px)}
+.questions{width:100%}
+.questions button{gap:12px;min-height:64px;padding:12px 0;font-size:clamp(17px,4.5vw,23px);line-height:1.22}
+.questions button:before{flex:none;width:24px;font-size:13px}
+.questions button:after{flex:none;font-size:30px;line-height:.8;padding-left:8px}
+.questions p{max-width:38em;padding:0 20px 24px 36px;font-size:16px}
+
+/* Контакти й футер */
+.closing{padding:112px var(--pad) 92px}
+.closing p{font-size:18px;letter-spacing:-.03em}
+#contact .closing h2{margin:14px 0 26px;font-size:clamp(38px,12vw,104px);line-height:1.04;text-wrap:balance}
+.closing .action{margin:0;min-height:58px;padding:0 32px;font-size:17px}
+footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.social{align-self:stretch;justify-content:space-between;max-width:420px;padding:22px 0 26px;gap:0;margin-inline:-11px}
+.social>*{width:48px;height:48px}
+.social svg{width:26px;height:26px}
+.word{margin-bottom:.12em}
+.credits{padding-top:16px;font-size:16px}
+
+/* Низький екран (телефон боком): етапи процесу простим списком */
+@media (max-height:540px){
+ .lead{top:59%}
+ .lead h1{font-size:calc(8*var(--unit))}
+ .craft{bottom:calc(100% + 7px)}
+ .intertitle h2{font-size:min(15.5vw,24vh)}
+ #services h2,#about h2,#faq h2{font-size:64px}
+ #works .piece{min-height:0}
+ #works .media{max-width:520px}
+ #works .piece h3{font-size:46px}
+ #works .mira-wedding h3{font-size:68px}
+ #process .pr-track{height:auto}
+ .pr-stage{position:static;height:auto;display:block;padding-block:70px}
+ .pr-text{display:block}
+ .pr-obj,.pr-num,.pr-ttl,.pr-desc,.pr-bar{display:none}
+ .pr-steps{position:static;width:auto;height:auto;clip-path:none}
+ .pr-steps li{margin-top:22px}
+ .pr-steps h3{font-size:36px}
+ .menu li a{font-size:30px;min-height:44px}
+}
+@media (max-width:350px){header .action{padding:0 13px}.menu-open-btn{padding:0 12px}header{padding-left:14px}.ticket{font-size:14.5px}.pr-num small{display:none}.pr-bar{gap:3px}.choice{grid-template-columns:24px 1fr auto 20px}}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}}
+/* Без JavaScript: усі етапи списком, без порожньої сцени */
+html:not(.js) #process .pr-track,html:not(.js) .pr-stage{height:auto}
+html:not(.js) .pr-steps h3{font-size:34px;margin-bottom:6px}
+html:not(.js) .word{font-size:25vw}
+html:not(.js) .menu-open-btn{display:none}
+@media (max-height:620px){.menu{gap:16px}.menu-foot p{display:none}.menu li a{min-height:44px}}
