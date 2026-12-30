@@ -6,8 +6,8 @@
   const num=n=>String(n).padStart(2,'0');
   const mira=['Головна','Про нас','Історії','Формати','Процес','Відгуки','Цитата','Заявка'];
   const stops=[0,750,2378,3495,4245,5375,6314,7435];
-  // Кількість кадрів і крок. Сама розмітка робіт є в index.html (див. _build/build.js).
-  const channel={'mira-wedding':{n:8,step:4.2},pilates:{n:11,step:3.3},creatives:{n:3,step:3.8}};
+  // Кількість кадрів. Сама розмітка робіт є в index.html (див. _build/build.js).
+  const channel={'mira-wedding':{n:8},pilates:{n:11},creatives:{n:3}};
   function listen(el,prev,next){
     el.addEventListener('keydown',e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -30,10 +30,8 @@
       start=null;
     },{passive:false});
   }
-  const back=store.get('sbBack'), resumed=back && Date.now()-back.at<30000;
   const recent=store.get('homeScene');
   const returned=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
-  store.del('sbBack');
   for(const project of projects){
     const {id}=project, m=channel[id];
     if(!m)continue;
@@ -41,10 +39,10 @@
     if(!item)continue;
     const windowEl=$('.window',item);
     const group=id==='mira-wedding'?'.pocket img':id==='creatives'?'.campaign':'.slides img';
-    let state=resumed&&back.id===id?Math.floor(back.t/m.step)%m.n:0;
-    if((returned||resumed)&&recent?.id===id)state=recent.frame;
+    const resumed=(returned||location.hash==='#work-'+id)&&recent?.id===id;
+    let state=resumed?recent.frame:0;
     let globalPause=reduce,recording=false,seen=false;
-    let paused=Boolean((returned||resumed)&&recent?.id===id&&recent.paused);
+    let paused=Boolean(resumed&&recent.paused);
     const isMira=id==='mira-wedding';
     const panorama=isMira?$('.desktop img',item):null;
     const cursor={y:stops[state]};
@@ -63,7 +61,7 @@
         return;
       }
       if(running){
-        const hold=isMira?(state===0||state===7?520:360):id==='pilates'?1600:2800;
+        const hold=isMira?1100:id==='pilates'?2600:3200;
         timer=setTimeout(()=>go(state+1,false),hold);
       }
     }
@@ -100,7 +98,11 @@
     }
     const prev=()=>go(state-1), next=()=>go(state+1);
     $('.prev',item).onclick=prev;$('.next-frame',item).onclick=next;
+    // Клік по самій роботі або Enter відкриває кейс; свайп гортає кадри.
+    const open=()=>$('.case-link',item).click();
+    windowEl.addEventListener('click',e=>{if(!e.target.closest('button,a'))open()});
     windowEl.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&e.target===windowEl){e.preventDefault();open();return}
       if(e.code!=='Space'||e.repeat)return;
       e.preventDefault();
       paused=!(paused||globalPause);
@@ -134,8 +136,6 @@
     $$('[data-to]',item).forEach(el=>el.onclick=()=>go(+el.dataset.to));
     $('.case-link',item).addEventListener('click',e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
-      const n=id==='pilates'?[0,1,2,3,3,4,4,5,5,6,7][state]:state;
-      store.set('sbCase',{id,y:scrollY,t:n*m.step+1.2,at:Date.now()});
       store.set('homeScene',{id,frame:state,paused});
     });
     listen(item,prev,next);
@@ -144,12 +144,5 @@
       seen=entry.intersectionRatio>=.5;
       autoplay();
     },{threshold:[0,.5]}).observe(windowEl);
-  }
-  if(resumed && !location.hash){
-    const last=document.getElementById('work-'+back.id);
-    if(last)document.fonts.ready.then(()=>{
-      last.scrollIntoView({block:'center',behavior:'instant'});
-      $('.case-link',last).focus({preventScroll:true});
-    });
   }
 })();

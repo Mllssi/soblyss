@@ -126,7 +126,9 @@
       cap0: ease.out(seg(P, 2.78, 3.02)), cap1: ease.out(seg(P, 2.84, 3.08)), cap2: ease.out(seg(P, 2.9, 3.14))
     };
     const frameFade = ease.io(seg(P, 1.4, 1.95));
-    SHAPES.forEach((o, i) => {
+    /* після етапу «Дизайн» ескізу вже не видно, тож і перемальовувати його не треба */
+    const sketch = P < 2.12; gL.style.visibility = gF.style.visibility = sketch ? '' : 'hidden';
+    if (sketch) SHAPES.forEach((o, i) => {
       const own = o.own ? K[o.own] : frameFade;
       if (o.r) {
         o.p.setAttribute('d', rectPath(o, amp));
@@ -227,9 +229,19 @@
   }
 
   /* ---------- Скрол → P ---------- */
+  /* Десктоп: закріплена сцена. Телефон і планшет: етапи йдуть звичайним списком, а сцена зверху
+     показує той етап, який зараз читають. Жодного додаткового порожнього гортання. */
+  const listed = matchMedia('(max-width:1100px)');
   function target() {
-    const r = track.getBoundingClientRect(), vh = innerHeight;
-    const P = 5 * clamp(-r.top / (r.height - vh));
+    let P;
+    if (listed.matches) {
+      const line = document.documentElement.clientHeight * .56, tops = steps.map(li => li.getBoundingClientRect().top);
+      let i = 0; while (i < 5 && tops[i + 1] <= line) i++;
+      P = i + (i < 5 ? clamp((line - tops[i]) / (tops[i + 1] - tops[i])) : 0);
+    } else {
+      const r = track.getBoundingClientRect();
+      P = 5 * clamp(-r.top / (r.height - innerHeight));
+    }
     return reduce ? Math.round(P) : P;
   }
   M.scrub(target, P => {
@@ -237,5 +249,5 @@
     want = clamp(Math.floor(P + .325), 0, 5); swap();
     /* останній відрізок доходить до кінця разом із фінальним станом, тож індикатор заповнюється повністю */
     bars.forEach((b, i) => b.style.setProperty('--f', (i < 5 ? clamp(P + .325 - i) : clamp((P - 4.325) / .675)).toFixed(3)));
-  }, .12);
+  }, .08);
 })();

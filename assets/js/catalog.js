@@ -1,11 +1,11 @@
 // Розмітка послуг уже є в index.html (див. _build/build.js). Тут лише точка, де кожна картка зупиняється в стосі.
+// На телефоні й планшеті картки йдуть звичайним списком, без стосу.
 (() => {
-const papers=Core.$$('.deck .paper');
+const papers=Core.$$('.deck .paper'),wide=matchMedia('(min-width:1101px)');
 function arrange(){
- // Висока картка спершу показується до низу і лише тоді зупиняється.
- const room=document.documentElement.clientHeight,wide=innerWidth>1100;
- const top=wide?room*.1:76,step=wide?14:8;
- papers.forEach((el,i)=>el.style.setProperty('--stick',Math.min(top+i*step,room-el.offsetHeight-16)+'px'));
+ if(!wide.matches)return;
+ const room=document.documentElement.clientHeight,heights=papers.map(el=>el.offsetHeight);
+ papers.forEach((el,i)=>el.style.setProperty('--stick',Math.min(room*.1+i*14,room-heights[i]-16)+'px'));
 }
 arrange();
 addEventListener('resize',arrange);

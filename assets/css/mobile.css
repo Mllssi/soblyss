@@ -6,19 +6,19 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .label{font-size:var(--small)}
 
 /* Шапка й меню */
-header{inset:12px var(--pad) auto;grid-template-columns:1fr auto;padding:5px 5px 5px 18px;font-size:15px}
+header{inset:calc(12px + env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) auto max(var(--pad),env(safe-area-inset-left));grid-template-columns:1fr auto;padding:5px 5px 5px 18px;font-size:15px}
 header nav{display:none}
-header .logo{font-size:31px;padding:6px 0}
+header .logo{font-size:31px;padding:9px 0}
 header .actions{gap:4px}
 header .action{min-height:44px;padding:0 18px;font-size:15px}
 .menu-open-btn{position:relative;display:block;width:48px;height:44px;padding:0;font-size:0;border-radius:100px}
 .menu-open-btn:before{content:'';position:absolute;left:12px;right:12px;top:14px;height:16px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
 html.menu-lock{overflow:hidden}
-.menu{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;gap:28px;padding:12px var(--pad) max(28px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:var(--olive);color:var(--sand);clip-path:inset(100% 0 0);transition:clip-path .55s var(--ease);transition:clip-path .55s var(--ease),display .55s allow-discrete}
+.menu{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;gap:28px;padding:calc(12px + env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain;background:var(--olive);color:var(--sand);clip-path:inset(100% 0 0);transition:clip-path .55s var(--ease);transition:clip-path .55s var(--ease),display .55s allow-discrete}
 .menu.open{display:flex;clip-path:inset(0)}
 @starting-style{.menu.open{clip-path:inset(100% 0 0)}}
 .menu-top{display:flex;justify-content:space-between;align-items:center;padding:5px 5px 5px 18px}
-.menu-top .logo{font-size:31px}
+.menu-top .logo{font-size:31px;padding:9px 0}
 .menu-close{position:relative;width:48px;height:44px;padding:0;font-size:0}
 .menu-close:before,.menu-close:after{content:'';position:absolute;left:12px;right:12px;top:21px;height:2px;background:currentColor;transform:rotate(45deg)}
 .menu-close:after{transform:rotate(-45deg)}
@@ -36,15 +36,18 @@ html.menu-lock{overflow:hidden}
 main{background:var(--sand)}
 
 /* Hero: сцена має сталу висоту, а текст стоїть над панеллю браузера */
-#top{height:334lvh}
+#top{height:235lvh}
 .stage{height:100lvh}
 .craft{font-size:max(11px,1.3*var(--unit))}
 @media (orientation:portrait){
- #top{height:300lvh}
+ #top{height:205lvh}
  .plate{--ph:max(72lvh,104vw);height:var(--ph);left:calc(50vw - 1.218*var(--ph))}
- .shade{background:linear-gradient(0deg,#322f1c 30%,#322f1ce0 38%,#322f1c66 50%,transparent 64%),linear-gradient(#322f1c73,transparent 16%)}
+ .shade{background:linear-gradient(0deg,#322f1c 38%,#322f1ce0 47%,#322f1c66 57%,transparent 70%),linear-gradient(#322f1c73,transparent 16%)}
  .shot .silk{top:27%;height:50%;-webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%)}
- .lead{--f:min(15.9vw,8.7svh);left:var(--pad);top:auto;bottom:calc(100lvh - 100svh + max(26px,3.6svh));transform:none}
+ .lead{--f:min(14.6vw,7.5svh);left:var(--pad);right:var(--pad);top:auto;bottom:calc(100lvh - 100svh + max(22px,3svh) + env(safe-area-inset-bottom));transform:none}
+ .offer{max-width:34em;margin-top:max(10px,1.5svh);font-size:clamp(15px,min(4.1vw,2.1svh),20px);line-height:1.36}
+ .hero-cta{gap:4px 22px;margin-top:max(12px,2svh)}
+ .hero-cta .action{min-height:50px;padding:0 24px}
  .lead h1{font-size:var(--f)}
  .lead .period{width:.19em;height:.19em;margin-left:.07em;top:0;font-size:inherit;color:transparent;background:var(--pink);overflow:hidden}
  .craft{bottom:calc(100% + 16px);font-size:clamp(12px,3.35vw,19px);letter-spacing:.1em}
@@ -63,10 +66,12 @@ main{background:var(--sand)}
 .caption{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 16px;width:100%;padding:0}
 .caption h3,.caption .about-work{grid-column:1/-1;margin:0}
 .caption p,.caption .about-work{max-width:36em;margin:0;font-size:var(--body);line-height:1.35}
-.caption h3+p{grid-row:3}
+.caption .kind{grid-row:4}
+.caption .done{grid-column:1/-1;grid-row:3;max-width:none;margin:0;font-size:15px;line-height:1.35}
+.enter{display:none}
 .caption .about-work{opacity:.86}
 #works .piece h3{font-size:clamp(40px,min(13.6vw,7.4svh),104px)}
-.case-link{grid-row:3;margin:0;padding:0 24px;min-height:48px}
+.case-link{grid-row:4;margin:0;padding:0 24px;min-height:48px}
 .transport{padding-top:10px}
 .count,.medium{font-size:var(--small)}
 .controls{gap:2px}
@@ -79,6 +84,7 @@ main{background:var(--sand)}
 .desktop{border-width:3px;border-radius:7px}
 .pocket{border-width:3px;border-radius:15px}
 .iris .window .desktop,.iris .window .pocket{border-width:2px;border-radius:5px}
+.window .pocket img{max-width:none}
 .reel{flex:none;gap:8px;margin:10px calc(-1*var(--pad)) 0;padding:3px var(--pad);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
 .reel::-webkit-scrollbar{display:none}
 .reel button{flex:0 0 84px;min-height:47px}
@@ -91,11 +97,15 @@ main{background:var(--sand)}
 .campaign:not(.set2) img:last-child{left:27%;bottom:4%;width:min(46%,42cqh);z-index:3;transform:rotate(-2deg)}
 .campaign.set1 img:last-child{left:16%;width:min(68%,63cqh)}
 @media (orientation:portrait){
- #works .piece{height:max(100svh,540px)}
- #works .media{flex:0 1 auto;min-height:0}
+ #works .piece{min-height:max(100svh,540px)}
+ #works .media{flex:0 1 auto;min-height:auto}
  .mira-wedding .media,.creatives .media{flex:1 1 0!important}
- .mira-wedding .window,.creatives .window{flex:1 1 0;aspect-ratio:auto}
+ .mira-wedding .window,.creatives .window{flex:1 1 0;aspect-ratio:auto;min-height:76vw}
  .transport{flex:none}
+ /* Pilates: слайд лежить на вертикальному кадрі з тієї ж презентації, тож екран заповнений */
+ .pilates .media{flex:1 1 0!important}
+ .pilates .window{flex:1 1 0;min-height:68vw;aspect-ratio:auto;border-radius:8px;background:#4b1a1c url(../images/case/pil-ph-00-640.webp) 50% 40%/cover}
+ .pilates .slides{inset:auto 0 0;aspect-ratio:16/9}
 }
 
 /* Послуги: вертикальні картки, наступна наїжджає на попередню */
@@ -103,15 +113,15 @@ main{background:var(--sand)}
 #services h2{font-size:var(--h2)}
 [data-services]{min-height:0;margin-top:26px}
 .deck{gap:14px;max-width:640px;margin:0 auto}
-.deck .paper{display:flex;top:var(--stick,76px);min-height:0;padding:22px 20px 20px;border-radius:22px;box-shadow:0 -6px 22px #2717091f}
+.deck .paper{position:relative;top:auto;display:flex;min-height:0;padding:20px;border-radius:20px;box-shadow:none}
 .paper-top{flex-direction:row-reverse;align-items:flex-start}
 .deck .paper-top b{font-size:var(--small);letter-spacing:0;opacity:.75}
-.paper-top svg{width:48px;height:48px;margin-left:-5px}
+.paper-top svg{width:42px;height:42px;margin-left:-4px}
 .deck .paper-title{font-size:clamp(36px,11vw,56px);margin:12px 0 8px}
 .deck .paper p{max-width:none}
 .deck .paper p,.paper li{font-size:var(--body);line-height:1.35}
-.deck .paper ul{margin:14px 0}
-.paper li{padding:8px 0}
+.deck .paper ul{margin:12px 0}
+.paper li{padding:6px 0}
 .deck .paper-end{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:0;padding-top:16px;border-top:1px solid #8887}
 .paper-end span{font-size:var(--small)}
 .paper-end b{font-size:19px;font-weight:600}
@@ -119,22 +129,24 @@ main{background:var(--sand)}
 .paper .btn span{font-size:inherit}
 #services:before,#process:after{height:22px}
 
-/* Процес */
-#process .pr-track{height:calc(100lvh + 5*46lvh)}
-.pr-stage{height:100svh;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(14px,2.6svh,30px);padding:76px var(--pad) 22px}
-.pr-text{grid-template:auto auto auto auto/auto 1fr;gap:0 16px;align-items:end}
-.pr-text .label,.pr-desc,.pr-bar{grid-column:1/-1}
-.pr-text .label{margin-bottom:clamp(6px,1.6svh,18px)}
-.pr-num b{font-size:clamp(56px,min(19vw,11svh),120px)}
-.pr-num small{font-size:var(--small);padding-bottom:13px}
-.pr-ttl,.pr-ttl b{font-size:clamp(26px,min(9.6vw,6.4svh),68px)}
-.pr-ttl{height:1.12em;margin-bottom:9px}
-.pr-desc{margin-top:8px}
-.pr-desc{min-height:6.9em;font-size:var(--body)}
-.pr-desc p{max-width:36em;font-size:var(--body);line-height:1.35}
-.pr-bar{gap:6px}
-.pr-bar button{min-height:44px;padding:0}
-.pr-obj{width:100%;max-width:min(100%,calc((100svh - 370px)*1.6));align-self:center}
+/* Процес: сцена тримається зверху, етапи гортаються звичайним текстом під нею */
+#process{overflow:clip}
+#process .pr-track{height:auto}
+.po .code{right:0}
+.pr-stage{--top:calc(80px + env(safe-area-inset-top));--ow:min(100%,calc(36svh*1.6));position:static;height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:84px var(--pad) 90px;overflow:visible}
+.pr-text{display:contents}
+.pr-text .label{order:0;position:relative;z-index:3;margin:0 0 26px;font:900 var(--h2)/.9 var(--display);letter-spacing:-.025em}
+.pr-text .label:before{display:none}
+.pr-num,.pr-ttl,.pr-desc,.pr-bar{display:none}
+.pr-obj{order:1;position:sticky;z-index:2;top:var(--top);width:var(--ow);max-width:none;align-self:center}
+.pr-obj:before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:calc(-1*var(--top));bottom:-16px;background:#de96a4}
+.pr-steps{order:2;position:static;width:auto;height:auto;margin:16px 0 0;clip-path:none;overflow:visible}
+.pr-steps li{padding:26px 0 28px;border-bottom:1px solid #30172038}
+.pr-steps li:last-child{border:0}
+.pr-steps h3{margin:0 0 10px;font-size:clamp(34px,9.6vw,60px);color:var(--hd)}
+.pr-steps p{max-width:36em;font-size:var(--body);line-height:1.42;color:var(--fg)}
+.po .tagp{top:auto;right:auto;left:3%;bottom:3%}
+.po .note{font-size:max(13px,2.6cqw)}
 
 /* Про мене */
 #about{display:block;min-height:0;padding:92px var(--pad) 76px}
@@ -178,18 +190,21 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
  .intertitle h2{font-size:min(15.5vw,24vh)}
  :root{--h2:64px}
  #works .piece{min-height:0}
- #works .media{max-width:520px}
+ #works .piece{flex-direction:row-reverse;align-items:center;gap:28px;padding:84px max(var(--pad),env(safe-area-inset-right)) 28px max(var(--pad),env(safe-area-inset-left))}
+ #works .piece.pilates{flex-direction:row}
+ #works .media{flex:1 1 56%;min-width:0}
+ .mira-wedding .window,.creatives .window{aspect-ratio:1.5}
+ .campaign:not(.set2) img{width:auto!important;height:68%}
+ .campaign.set1 img:last-child{height:46%}
+ .caption{flex:0 0 38%;width:38%}
+ .caption .kind,.case-link{grid-column:1/-1;grid-row:auto}
+ .case-link{justify-self:start}
+ .reel button{flex-basis:78px;min-height:44px}
  #works .piece h3{font-size:46px}
- #process .pr-track{height:auto}
- .pr-stage{position:static;height:auto;display:block;padding-block:70px}
- .pr-text{display:block}
- .pr-obj,.pr-num,.pr-ttl,.pr-desc,.pr-bar{display:none}
- .pr-steps{position:static;width:auto;height:auto;clip-path:none}
- .pr-steps li{margin-top:22px}
- .pr-steps h3{font-size:36px}
+ .pr-obj{display:none}
  .menu li a{font-size:30px;min-height:44px}
 }
-@media (max-width:350px){header .action{padding:0 13px}header{padding-left:14px}.pr-num small{display:none}.pr-bar{gap:3px}}
+@media (max-width:350px){.campaigns{gap:6px}.campaigns button{padding:0 11px}header .action{padding:0 13px}header{padding-left:14px}}
 @media (prefers-reduced-motion:reduce){.menu{transition:none}}
 /* Без JavaScript: усі етапи списком, без порожньої сцени */
 html:not(.js) #process .pr-track,html:not(.js) .pr-stage{height:auto}
@@ -197,4 +212,6 @@ html:not(.js) .pr-steps h3{font-size:34px;margin-bottom:6px}
 html:not(.js) .word{font-size:25vw}
 html:not(.js) .menu-open-btn{display:none}
 @media (max-height:620px){.menu{gap:16px}.menu-foot p{display:none}.menu li a{min-height:44px}}
-@media (max-width:340px){.pr-desc,.pr-desc p{font-size:15.5px}}
+.hero-cta .action{padding:0 24px}
+@media (max-height:540px){.lead{top:60.5%}.lead h1{font-size:calc(6.2*var(--unit))}.offer{max-width:44vw;margin-top:6px;font-size:14px}.hero-cta{margin-top:8px}.hero-cta .action,.ghost{min-height:44px}}
+@media (orientation:portrait) and (max-height:620px){.offer{line-height:1.28}.hero-cta .action{min-height:46px}}

@@ -1,0 +1,4 @@
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+SIL Open Font License 1.1
+https://openfontlicense.org
